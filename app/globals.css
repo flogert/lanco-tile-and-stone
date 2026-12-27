@@ -444,7 +444,12 @@ footer{padding-block:52px 28px}
 .bento button:not(.featured) picture{opacity:.82}
 .bento button:is(:hover,:focus-visible) picture{opacity:1}
 @media(hover:hover) and (prefers-reduced-motion:no-preference){
- .bento button:hover picture{transform:scale(1.045)}
+ .bento button{transition:transform .48s cubic-bezier(.2,.75,.25,1),box-shadow .48s}
+ .bento button:hover{
+  z-index:2;transform:perspective(1050px) translateY(-3px) rotateX(var(--pitch,0deg)) rotateY(var(--yaw,0deg));
+  box-shadow:0 13px 26px -9px #241e1959;transition-duration:.2s
+ }
+ .bento button:hover picture{transform:scale(1.035)}
 }
 .bento-caption{
  position:absolute;inset:auto 0 0;padding:25% 5% 5%;display:flex;align-items:end;justify-content:space-between;
