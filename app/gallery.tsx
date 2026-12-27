@@ -99,10 +99,14 @@ export function Gallery({slug}:{slug?:string}){
   if(i<0)return null;
   return <article key={id} className={"mosaic-piece mosaic-group-"+group}
    style={{"--card-delay":group*110+"ms"} as React.CSSProperties}>
-   <button className="thumb" aria-label={"Enlarge "+slides[i].title} aria-description={other>=0?"Alternates with "+slides[other].title:undefined} aria-haspopup="dialog" onClick={event=>{
+   <button className="thumb" onPointerEnter={event=>{
+    if(event.pointerType==="touch")return;
+    const overlay=event.currentTarget.querySelector("picture:nth-child(2)");
+    if(overlay)event.currentTarget.dataset.front=Number(getComputedStyle(overlay).opacity)>=.5?"second":"first";
+   }} onPointerLeave={event=>{delete event.currentTarget.dataset.front}} aria-label={"Enlarge "+slides[i].title} aria-description={other>=0?"Alternates with "+slides[other].title:undefined} aria-haspopup="dialog" onClick={event=>{
     const overlay=event.currentTarget.querySelector("picture:nth-child(2)");
     launch(overlay && Number(getComputedStyle(overlay).opacity)>=.5?other:i);
-   }}><Photo id={id} decorative/>{other>=0&&<Photo id={alternate} decorative/>}<span aria-hidden="true">＋</span></button>
+   }}><span className="photo-window"><Photo id={id} decorative/>{other>=0&&<Photo id={alternate} decorative/>}</span><span className="enlarge-icon" aria-hidden="true">＋</span></button>
   </article>
  })}
  </div></div>
