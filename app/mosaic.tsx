@@ -34,17 +34,9 @@ export default function Bento({slides,launch}:{slides:Slide[];launch:(index:numb
   reduced.addEventListener("change",stop);
   return ()=>{stop();reduced.removeEventListener("change",stop)};
  },[]);
- function tilt(e:React.PointerEvent<HTMLButtonElement>){
-  if(e.pointerType!=="mouse")return;
-  const tile=e.currentTarget;
-  const bounds=tile.getBoundingClientRect();
-  tile.style.setProperty("--pitch",(0.5-(e.clientY-bounds.top)/bounds.height)*7+"deg");
-  tile.style.setProperty("--yaw",((e.clientX-bounds.left)/bounds.width-0.5)*7+"deg");
- }
  return <div className="bento" ref={grid}>
   {slides.map(({id,title},i)=>(
    <button key={id} className={i===0?"featured":""} data-photo={id}
-    onPointerMove={tilt}
     onFocus={e=>e.currentTarget.getAnimations().filter(a=>a.id==="bento-entry").forEach(a=>a.cancel())}
     aria-label={"Enlarge "+title} aria-haspopup="dialog" onClick={()=>launch(i)}>
     <Photo id={id} decorative/>
