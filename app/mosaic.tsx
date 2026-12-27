@@ -1,5 +1,5 @@
 "use client";
-import {useRef,useState} from "react";
+import {useEffect,useRef,useState} from "react";
 import Photo from "./photo";
 import {photos,base} from "./data";
 
@@ -10,6 +10,19 @@ export default function Mosaic({slides,launch}:{slides:Slide[];launch:(index:num
  const [index,set]=useState(0);
  const [wave,animate]=useState<Wave|null>(null);
  const frame=useRef<HTMLButtonElement>(null);
+ const [layout,resize]=useState({cols:10,rows:5});
+ useEffect(()=>{
+  const el=frame.current;
+  if(!el)return;
+  const observer=new ResizeObserver(([entry])=>{
+   const {width,height}=entry.contentRect;
+   if(!width)return;
+   const cols=width<650?5:10;
+   resize({cols,rows:Math.max(3,Math.round(cols*height/width))});
+  });
+  observer.observe(el);
+  return ()=>observer.disconnect();
+ },[]);
  const pointer=useRef<number[]|null>(null);
  const request=useRef(0);
  const drag=useRef(false);
@@ -25,8 +38,7 @@ export default function Mosaic({slides,launch}:{slides:Slide[];launch:(index:num
   preload.src=base+"/media/"+slides[next].id+"-1600.webp";
   try{await preload.decode()}catch{return}
   if(key!==request.current||!frame.current)return;
-  const cols=box.clientWidth<650?5:10;
-  const rows=Math.max(3,Math.round(cols*box.clientHeight/box.clientWidth));
+  const {cols,rows}=layout;
   animate(img?.naturalWidth&&!matchMedia("(prefers-reduced-motion: reduce)").matches?
    {src:img.currentSrc,x,y,cols,rows,key}:null);
   set(next);
@@ -35,11 +47,13 @@ export default function Mosaic({slides,launch}:{slides:Slide[];launch:(index:num
   const r=e.currentTarget.getBoundingClientRect();
   return [(e.clientX-r.left)/r.width,(e.clientY-r.top)/r.height];
  }
- const cells=wave?Array.from({length:wave.rows*wave.cols},(_,i)=>{
-  const c=i%wave.cols,r=Math.floor(i/wave.cols);
-  const delay=Math.hypot((c+.5)/wave.cols-wave.x,((r+.5)/wave.rows-wave.y)*wave.rows/wave.cols)*480;
+ const {cols,rows}=wave??layout;
+ const surface=base+"/media/"+id+"-1600.webp";
+ const cells=Array.from({length:rows*cols},(_,i)=>{
+  const c=i%cols,r=Math.floor(i/cols);
+  const delay=wave?Math.hypot(c+.5-cols*wave.x,r+.5-rows*wave.y)*560/cols:0;
   return {c,r,delay};
- }):[];
+ });
  const last=cells.reduce((best,v,i)=>v.delay>cells[best].delay?i:best,0);
  return <div className="shift" role="region" aria-label="Project photos" aria-roledescription="carousel">
   <div className="shift-stage">
@@ -58,10 +72,13 @@ export default function Mosaic({slides,launch}:{slides:Slide[];launch:(index:num
     {/* The transition and settled photo use the same decoded source. */}
     {/* eslint-disable-next-line @next/next/no-img-element */}
     <img className="shift-photo" src={base+"/media/"+id+"-1600.webp"} loading="lazy" alt="" draggable={false}/>
-    {wave?<span className="shift-grid" key={wave.key} aria-hidden="true" style={{gridTemplateColumns:"repeat("+wave.cols+",1fr)",gridTemplateRows:"repeat("+wave.rows+",1fr)"}}>
-     {cells.map(({r,c,delay},i)=><span key={i} className="shift-cell" style={{animationDelay:delay+"ms","--surface":"url("+JSON.stringify(wave.src)+")","--x":-c*100/wave.cols+"cqw","--y":-r*100/wave.rows+"cqh"} as React.CSSProperties}
-      onAnimationEnd={()=>{if(i===last)animate(null)}}/>)}
-    </span>:<span aria-hidden="true" className="shift-relief">{Array.from({length:60},(_,i)=><span key={i}/>)}</span>}
+    <span className="shift-grid" key={wave?.key??"still"} aria-hidden="true"
+     style={{gridTemplateColumns:"repeat("+cols+",1fr)",gridTemplateRows:"repeat("+rows+",1fr)",
+      "--surface":"url("+JSON.stringify(surface)+")","--previous":"url("+JSON.stringify(wave?.src??surface)+")"} as React.CSSProperties}>
+     {cells.map(({r,c,delay},i)=><span key={i} className={wave?"shift-piece shift-cell":"shift-piece"}
+      style={{"--delay":delay+"ms","--x":-c*100/cols+"cqw","--y":-r*100/rows+"cqh"} as React.CSSProperties}
+      onAnimationEnd={e=>{if(i===last&&e.animationName==="rebuild")animate(null)}}/>)}
+    </span>
    </button>
    <button className="shift-open" aria-label={"Enlarge "+title} aria-haspopup="dialog" onClick={()=>launch(index)}>
     <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" aria-hidden="true"><path d="M3 9V3H9M15 3H21V9M21 15V21H15M9 21H3V15"/></svg>
