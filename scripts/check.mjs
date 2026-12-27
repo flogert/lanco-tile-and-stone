@@ -48,14 +48,12 @@ for(const width of [320,390,430,768,1440]){
  await button('Next featured project').tap();
  await page.waitForSelector('.scene img[alt*="skylight"]');
  await page.locator('#gallery').scrollIntoViewIfNeeded();
- assert.equal(await page.locator('#projects article').count(),5);
- assert.deepEqual(await page.locator('.mosaic-piece').evaluateAll(nodes=>nodes.map(n=>n.querySelectorAll('picture').length)),[1,2,2,2,2]);
- if(width!==320){
-  await page.waitForSelector('.mosaic-piece.seen');
-  await button('Pause photo rotation').tap();
- }
- const animation=await page.locator('.mosaic-piece').first().evaluate(el=>getComputedStyle(el).animationName);
- assert.equal(animation,width===320?'none':'unveil');
+ assert.equal(await page.locator('.shift-strip button').count(),9);
+ await page.locator('.shift-main').tap();
+ await button('Enlarge Recessed shelves').waitFor();
+ if(width!==320)await page.waitForSelector('.shift-cell',{state:'attached'});
+ else assert.equal(await page.locator('.shift-cell').count(),0);
+ await button('Previous project photo').tap();
  const first=button('Enlarge Wood & slate tones');
  await first.tap();await page.waitForSelector('dialog[open]');
  if(width===390)await scan('dialog');
@@ -69,20 +67,21 @@ for(const width of [320,390,430,768,1440]){
  }
  await page.keyboard.press('ArrowLeft');await page.waitForSelector('dialog img[alt*="Black-framed"]');
  await page.keyboard.press('Escape');assert(await first.evaluate(el=>el===document.activeElement));
- await button('Enlarge Recessed shelves').tap();await page.waitForSelector('dialog img[alt*="shelves"]');await button('Close viewer').tap();
+ await button('Show Recessed shelves').tap();await button('Enlarge Recessed shelves').tap();await page.waitForSelector('dialog img[alt*="shelves"]');await button('Close viewer').tap();
  if(width===390){
  const viewed=new Set();
- for(const thumb of await page.locator('#projects .thumb').all()){
+ for(const thumb of await page.locator('.shift-strip button').all()){
    await thumb.scrollIntoViewIfNeeded();
    const src=await thumb.locator('img').first().evaluate(async img=>{await img.decode();return img.currentSrc.split('/').pop().split('-')[0]});
    await thumb.tap();
+   await page.locator('.shift-photo[src*="/'+src+'-"]').waitFor();await page.locator('.shift-open').tap();
    await page.locator('dialog[open] img').waitFor();
    const large=await page.locator('dialog img').evaluate(async img=>{await img.decode();return img.currentSrc.split('/').pop().split('-')[0]});
    assert.equal(src,large);viewed.add(src);
    await button('Close viewer').tap();
  }
- assert.equal(viewed.size,5);
- await button('View all 9 photos').tap();
+ assert.equal(viewed.size,9);
+ await button('Show Wood & slate tones').tap();await first.tap();
  const originals=new Set();
  for(let i=0;i<9;i++){
   await page.locator('dialog p').filter({hasText:(i+1)+' of 9'}).waitFor();
@@ -92,7 +91,7 @@ for(const width of [320,390,430,768,1440]){
  assert.equal(originals.size,9);
  await button('Close viewer').tap();
  }
- await first.tap();await page.getByRole('link',{name:'See details'}).click();await page.waitForSelector('.detail h1');
+ await button('Show Wood & slate tones').tap();await first.tap();await page.getByRole('link',{name:'See details'}).click();await page.waitForSelector('.detail h1');
  await page.getByText('Plan a similar project').click();await page.waitForFunction(()=>document.querySelector('input[name=Project]')?.value==='Wood & slate tones');
  assert.deepEqual(errors,[]);console.log(width,'passed');await page.close();
 }

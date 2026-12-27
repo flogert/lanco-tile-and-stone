@@ -4,6 +4,7 @@ import Link from "next/link";
 import {projects,photos,detailTitles} from "./data";
 import Photo from "./photo";
 import Call from "./call";
+import Mosaic from "./mosaic";
 
 // Reveal the responsive photo in diagonal courses without loading duplicate crops.
 const delays=Array.from({length:20},(_,i)=>Math.floor(i/5)*122+(i%5)*102);
@@ -67,7 +68,6 @@ export function Hero(){
 }
 
 export function Gallery({slug}:{slug?:string}){
- const [paused,pause]=useState(false);
  const [direction,turn]=useState(0);
  const [idx,set]=useState(0);
  const [open,show]=useState(false);
@@ -83,30 +83,7 @@ export function Gallery({slug}:{slug?:string}){
   <button key={id} aria-label={"Enlarge "+title} aria-haspopup="dialog" onClick={()=>launch(i)}><Photo id={id} hero={i===0}/></button>
  )}</div>:<section className="wrap block" id="gallery" aria-labelledby="gallery-heading">
  <div className="section-head"><small>01 / Projects</small><h2 id="gallery-heading">Selected tile work</h2></div>
- <button className="fade-control" onClick={()=>pause(!paused)}>{paused?"Resume":"Pause"} photo rotation</button>
- <div className="mosaic-frame" data-paused={paused||open}>
- <svg className="gallery-gold" viewBox="0 0 340 228" aria-hidden="true" focusable="false" fill="none">
-  <path pathLength="1" d="M139 31 L113 5 4 114 113 223 139 197"/>
-  <path pathLength="1" d="M201 31 L227 5 336 114 227 223 201 197"/>
- </svg>
- <div className="grid" id="projects">
- <svg className="diamond-line" viewBox="0 0 100 100" aria-hidden="true" focusable="false">
-  <path pathLength="1" d="M0 0 H100 V100 H0 Z" fill="none" vectorEffect="non-scaling-stroke"/>
- </svg>
- {[["rain"],["niche","skylight"],["bench","corner"],["sprays","mosaic"],["graphite","hooks"]].map(([id,alternate],group)=>{
-  const other=slides.findIndex(slide=>slide.id===alternate);
-  const i=slides.findIndex(slide=>slide.id===id);
-  if(i<0)return null;
-  return <article key={id} className={"mosaic-piece mosaic-group-"+group}
-   style={{"--card-delay":group*110+"ms"} as React.CSSProperties}>
-   <button className="thumb" aria-label={"Enlarge "+slides[i].title} aria-description={other>=0?"Alternates with "+slides[other].title:undefined} aria-haspopup="dialog" onClick={event=>{
-    const overlay=event.currentTarget.querySelector("picture:nth-child(2)");
-    launch(overlay && Number(getComputedStyle(overlay).opacity)>=.5?other:i);
-   }}><span className="photo-window"><Photo id={id} decorative/>{other>=0&&<Photo id={alternate} decorative/>}</span><span className="enlarge-icon" aria-hidden="true">＋</span></button>
-  </article>
- })}
- </div></div>
- <button className="button all-photos" aria-haspopup="dialog" onClick={()=>launch(0)}>View all {slides.length} photos</button>
+ <Mosaic slides={slides} launch={launch}/>
  </section>}
  <dialog ref={dialog} aria-labelledby="project-title" onClose={()=>show(false)} onKeyDown={e=>{
  if(e.key==="ArrowLeft")step(-1);if(e.key==="ArrowRight")step(1);
