@@ -4,7 +4,7 @@ import Link from "next/link";
 import {projects,photos,detailTitles} from "./data";
 import Photo from "./photo";
 import Call from "./call";
-import Mosaic from "./mosaic";
+import Bento from "./mosaic";
 
 // Reveal the responsive photo in diagonal courses without loading duplicate crops.
 const delays=Array.from({length:20},(_,i)=>Math.floor(i/5)*122+(i%5)*102);
@@ -83,7 +83,7 @@ export function Gallery({slug}:{slug?:string}){
   <button key={id} aria-label={"Enlarge "+title} aria-haspopup="dialog" onClick={()=>launch(i)}><Photo id={id} hero={i===0}/></button>
  )}</div>:<section className="wrap block" id="gallery" aria-labelledby="gallery-heading">
  <div className="section-head"><small>01 / Projects</small><h2 id="gallery-heading">Selected tile work</h2></div>
- <Mosaic slides={slides} launch={launch}/>
+ <Bento slides={slides} launch={launch}/>
  </section>}
  <dialog ref={dialog} aria-labelledby="project-title" onClose={()=>show(false)} onKeyDown={e=>{
  if(e.key==="ArrowLeft")step(-1);if(e.key==="ArrowRight")step(1);
