@@ -100,13 +100,15 @@ export function Gallery({slug}:{slug?:string}){
   return <article key={id} className={"mosaic-piece mosaic-group-"+group}
    style={{"--card-delay":group*110+"ms"} as React.CSSProperties}>
    <button className="thumb" onPointerEnter={event=>{
-    if(event.pointerType==="touch")return;
-    const overlay=event.currentTarget.querySelector("picture:nth-child(2)");
-    if(overlay)event.currentTarget.dataset.front=Number(getComputedStyle(overlay).opacity)>=.5?"second":"first";
-   }} onPointerLeave={event=>{delete event.currentTarget.dataset.front}} aria-label={"Enlarge "+slides[i].title} aria-description={other>=0?"Alternates with "+slides[other].title:undefined} aria-haspopup="dialog" onClick={event=>{
+    if(event.pointerType==="touch" || !matchMedia("(hover:hover) and (pointer:fine) and (prefers-reduced-motion:no-preference)").matches)return;
+    const button=event.currentTarget;
+    const overlay=button.querySelector("picture:nth-child(2)");
+    const source=(overlay && Number(getComputedStyle(overlay).opacity)>=.5 ? overlay : button).querySelector("img");
+    if(source?.currentSrc)button.style.setProperty("--preview","url("+JSON.stringify(source.currentSrc)+")");
+   }} aria-label={"Enlarge "+slides[i].title} aria-description={other>=0?"Alternates with "+slides[other].title:undefined} aria-haspopup="dialog" onClick={event=>{
     const overlay=event.currentTarget.querySelector("picture:nth-child(2)");
     launch(overlay && Number(getComputedStyle(overlay).opacity)>=.5?other:i);
-   }}><span className="photo-window"><Photo id={id} decorative/>{other>=0&&<Photo id={alternate} decorative/>}</span><span className="enlarge-icon" aria-hidden="true">＋</span></button>
+   }}><span className="photo-window"><Photo id={id} decorative/>{other>=0&&<Photo id={alternate} decorative/>}</span><span className="diamond-preview" aria-hidden="true"/><span className="enlarge-icon" aria-hidden="true">＋</span></button>
   </article>
  })}
  </div></div>
