@@ -85,17 +85,21 @@ export function Gallery({slug}:{slug?:string}){
  <div className="section-head"><small>01 / Projects</small><h2 id="gallery-heading">Selected tile work</h2></div>
  <Bento slides={slides} launch={launch}/>
  </section>}
- <dialog ref={dialog} aria-labelledby="project-title" onClose={()=>show(false)} onKeyDown={e=>{
+ <dialog className="project-view" onClick={e=>{
+  if(e.target!==e.currentTarget)return;
+  const r=e.currentTarget.getBoundingClientRect();
+  if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)e.currentTarget.close();
+ }} ref={dialog} aria-labelledby="project-title" onClose={()=>show(false)} onKeyDown={e=>{
  if(e.key==="ArrowLeft")step(-1);if(e.key==="ArrowRight")step(1);
  }}>
  <div className="viewer-stage" onTouchStart={e=>{const t=e.touches[0];start.current=e.touches.length===1?[t.clientX,t.clientY]:null}}
  onTouchCancel={()=>{start.current=null}} onTouchEnd={e=>{const a=start.current;start.current=null;if(!a||window.visualViewport && window.visualViewport.scale>1)return;
- const t=e.changedTouches[0],dx=t.clientX-a[0];if(Math.abs(dx)>Math.max(48,Math.abs(t.clientY-a[1])*2))step(dx<0?1:-1)}}><div className="tools"><button onClick={()=>dialog.current?.close()} aria-label="Close viewer">×</button>
- {slides.length>1&&<><button aria-label="Previous photo" onClick={()=>step(-1)}>←</button><button aria-label="Next photo" onClick={()=>step(1)}>→</button></>}</div>
+ const t=e.changedTouches[0],dx=t.clientX-a[0];if(Math.abs(dx)>Math.max(48,Math.abs(t.clientY-a[1])*2))step(dx<0?1:-1)}}><div className="tools"><button onClick={()=>dialog.current?.close()} aria-label="Close viewer"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
+ {slides.length>1&&<><button aria-label="Previous photo" onClick={()=>step(-1)}><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6"><path d="M15 5l-7 7 7 7"/></svg></button><button aria-label="Next photo" onClick={()=>step(1)}><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6"><path d="M9 5l7 7-7 7"/></svg></button></>}</div>
  {open&&<div className="full" data-direction={direction}>
  <Photo key={id} id={id} large/></div>}</div>
- <div aria-live="polite" aria-atomic="true"><h3 id="project-title">{slides[idx].title}</h3><p>{idx+1} of {slides.length} · {photos[id]}</p></div>
- {!slug&&<Link href={"/projects/"+p.slug+"/"} onClick={()=>dialog.current?.close()}>See details</Link>}
+ <div className="view-info"><div aria-live="polite" aria-atomic="true"><h3 id="project-title">{slides[idx].title}</h3><p>{idx+1} of {slides.length} · {photos[id]}</p></div>
+ {!slug&&<Link href={"/projects/"+p.slug+"/"} onClick={()=>dialog.current?.close()}>See details</Link>}</div>
  </dialog></>
 }
 

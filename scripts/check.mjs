@@ -49,14 +49,12 @@ for(const width of [320,390,430,768,1440]){
  await page.waitForSelector('.scene img[alt*="skylight"]');
  await page.locator('#gallery').scrollIntoViewIfNeeded();
  assert.equal(await page.locator('.bento button').count(),9);
- await button('Show Recessed shelves').tap();
- await button('Enlarge Recessed shelves').waitFor();
- const moving=await page.locator('.bento button').evaluateAll(nodes=>nodes.filter(n=>n.getAnimations().length).length);
- assert(width===320?moving===0:moving>0);
- await button('Show Wood & slate tones').tap();
  const first=button('Enlarge Wood & slate tones');
  await first.tap();await page.waitForSelector('dialog[open]');
- if(width===390)await scan('dialog');
+ if(width===390){
+  await page.locator('dialog').evaluate(el=>Promise.all(el.getAnimations({subtree:true}).map(a=>a.finished)));
+  await scan('dialog');
+ }
  const cd=await page.context().newCDPSession(page);
  for(const dir of [1,-1]){
  const viewer=page.locator("dialog .full");
@@ -67,20 +65,20 @@ for(const width of [320,390,430,768,1440]){
  }
  await page.keyboard.press('ArrowLeft');await page.waitForSelector('dialog img[alt*="Black-framed"]');
  await page.keyboard.press('Escape');assert(await first.evaluate(el=>el===document.activeElement));
- await button('Show Recessed shelves').tap();await button('Enlarge Recessed shelves').tap();await page.waitForSelector('dialog img[alt*="shelves"]');await button('Close viewer').tap();
+ await button('Enlarge Recessed shelves').tap();await page.waitForSelector('dialog img[alt*="shelves"]');await button('Close viewer').tap();
  if(width===390){
  const viewed=new Set();
  for(const src of await page.locator('.bento button').evaluateAll(nodes=>nodes.map(n=>n.dataset.photo))){
    const thumb=page.locator('.bento button[data-photo="'+src+'"]');
-   if(!(await thumb.evaluate(n=>n.classList.contains('featured'))))await thumb.tap();
-   await page.locator('.bento .featured[data-photo="'+src+'"]').tap();
+   await thumb.tap();
    await page.locator('dialog[open] img').waitFor();
    const large=await page.locator('dialog img').evaluate(async img=>{await img.decode();return img.currentSrc.split('/').pop().split('-')[0]});
+   assert.equal(await page.locator(".bento .featured").getAttribute("data-photo"),"rain");
    assert.equal(src,large);viewed.add(src);
    await button('Close viewer').tap();
  }
  assert.equal(viewed.size,9);
- if(!await first.count())await button('Show Wood & slate tones').tap();await first.tap();
+ await first.tap();
  const originals=new Set();
  for(let i=0;i<9;i++){
   await page.locator('dialog p').filter({hasText:(i+1)+' of 9'}).waitFor();
@@ -90,7 +88,7 @@ for(const width of [320,390,430,768,1440]){
  assert.equal(originals.size,9);
  await button('Close viewer').tap();
  }
- if(!await first.count())await button('Show Wood & slate tones').tap();await first.tap();await page.getByRole('link',{name:'See details'}).click();await page.waitForSelector('.detail h1');
+ await first.tap();await page.getByRole('link',{name:'See details'}).click();await page.waitForSelector('.detail h1');
  await page.getByText('Plan a similar project').click();await page.waitForFunction(()=>document.querySelector('input[name=Project]')?.value==='Wood & slate tones');
  assert.deepEqual(errors,[]);console.log(width,'passed');await page.close();
 }
