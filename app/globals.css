@@ -246,29 +246,32 @@ dialog a{display:inline-block;padding:12px}
  }
 }
 @media(hover:hover) and (pointer:fine) and (prefers-reduced-motion:no-preference){
- /* Leave the mosaic in place under an independent, upright preview. */
- #projects .diamond-line{z-index:5}
+ /* Grow the crop beyond the frame while keeping each photograph upright. */
+ .mosaic-frame{max-width:min(820px,80vw);padding:0}
+ #gallery .mosaic-frame{margin-block:clamp(42px,8vw,82px)}
+ #projects .diamond-line{z-index:1}
  #projects .thumb{overflow:visible}
- #projects .mosaic-piece{position:relative;transition:z-index 0s .62s}
- #projects .mosaic-piece:hover{z-index:3;transition-delay:0s}
- #projects .mosaic-group-0{--x:50%;--y:50%}
- #projects .mosaic-group-1{--x:0%;--y:0%}
- #projects .mosaic-group-2{--x:100%;--y:0%}
- #projects .mosaic-group-3{--x:100%;--y:100%}
- #projects .mosaic-group-4{--x:0%;--y:100%}
- #projects .photo-window{position:absolute;inset:0;overflow:hidden;pointer-events:none}
- #projects .diamond-preview{
-  position:absolute;pointer-events:none;overflow:hidden;
-  width:100cqw;height:100cqw;left:var(--x);top:var(--y);
-  transform:translate(calc(-1 * var(--x)),calc(-1 * var(--y)));
-  opacity:0;transition:opacity .48s ease .08s;
+ #projects .mosaic-piece{position:relative;transition:z-index 0s .56s}
+ #projects .mosaic-piece:has(.thumb:hover){z-index:4;transition-delay:0s}
+ #projects .mosaic-group-0{--x:50%;--y:50%;--w:114cqw;--h:60cqw}
+ #projects .mosaic-group-1{--x:55%;--y:90%;--w:126%;--h:144%}
+ #projects .mosaic-group-2{--x:10%;--y:55%;--w:144%;--h:126%}
+ #projects .mosaic-group-3{--x:45%;--y:10%;--w:126%;--h:144%}
+ #projects .mosaic-group-4{--x:90%;--y:45%;--w:144%;--h:126%}
+ #projects .photo-window{
+  position:absolute;overflow:hidden;container-type:size;
+  left:var(--x);top:var(--y);transform:translate(calc(-1 * var(--x)),calc(-1 * var(--y)));
+  width:100%;height:100%;background:#40362d;
+  transition:width .56s cubic-bezier(.22,.68,.27,1),height .56s cubic-bezier(.22,.68,.27,1),box-shadow .45s ease;
  }
- #projects .diamond-preview::before{
-  content:"";position:absolute;inset:-21%;background:var(--preview,none) center/cover no-repeat;
-  transform:rotate(-45deg) scale(1.045);transition:transform .7s ease;
+ #projects .thumb .photo-window picture{
+  width:calc((100cqw + 100cqh) * .7072 + 4px);
+  height:calc((100cqw + 100cqh) * .7072 + 4px);
  }
- #projects .thumb:hover .diamond-preview{opacity:1;transition:opacity .52s ease .09s}
- #projects .thumb:hover .diamond-preview::before{transform:rotate(-45deg) scale(1);transition:transform 1.1s cubic-bezier(.2,.62,.28,1)}
+ #projects .thumb:hover .photo-window{
+  width:var(--w);height:var(--h);
+  box-shadow:0 0 0 2px #b48035,8px 10px 28px #26180c40;
+ }
  #projects .thumb:hover .enlarge-icon{opacity:0}
  #projects .thumb:hover picture:nth-child(2){animation-play-state:paused}
 }
