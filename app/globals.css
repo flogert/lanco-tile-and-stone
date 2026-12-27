@@ -274,7 +274,6 @@ dialog [aria-live]{padding:10px 18px 0}
 .estimate form p{font-size:15px}
 .estimate [role=status]:empty{margin:0}
 footer{background:#241c17}
-.footer-content strong{font:normal 26px Georgia,serif}
 .footer-content p{margin:4px 0;color:#e4d5c5;font-size:15px}
 .footer-content nav{gap:20px}
 .detail{max-width:1080px}
@@ -328,7 +327,7 @@ footer{background:#241c17}
 /* Full-width project photography and a shared two-column layout. */
 :root{--gutter:clamp(18px,3vw,68px);--display:"Outfit Variable",sans-serif}
 .wrap{width:min(1600px,100% - 2 * var(--gutter))}
-h1,h2,h3,.caption a,.footer-content strong,.quotes blockquote{
+h1,h2,h3,.caption a,.quotes blockquote{
  font-family:var(--display);font-weight:300;line-height:1.02;letter-spacing:-.052em
 }
 h2{font-size:clamp(44px,5.7vw,100px)}
@@ -348,16 +347,16 @@ small,.nav nav,.footer-content nav,.fade-control,.all-photos,.review-intro a,.he
 .hero .scene{position:absolute;inset:0;height:auto;min-height:0;background:var(--ink)}
 .hero .scene::before{
  content:"";position:absolute;inset:0;z-index:1;pointer-events:none;
- background:linear-gradient(0deg,#20160fe6 0%,#20160fad 27%,#20160f24 70%),linear-gradient(90deg,#241c173d,transparent)
+ background:linear-gradient(0deg,#20160fe6 0%,#20160fad 22%,#20160f24 49%,#20160fa8 83%,#20160fcc 100%),linear-gradient(90deg,#241c173d,transparent)
 }
 .hero .tile-piece{background-color:var(--ink)}
 .intro{
- position:relative;z-index:2;align-self:flex-end;width:100%;display:grid;grid-template-columns:1fr 1fr;
- align-items:end;padding:100px var(--gutter) calc(var(--bar) + 44px);pointer-events:none
+ position:relative;z-index:2;align-self:stretch;width:100%;display:grid;grid-template-columns:1fr 1fr;grid-template-rows:auto 1fr;
+ align-items:end;padding:clamp(32px,5vh,68px) var(--gutter) calc(var(--bar) + 44px);pointer-events:none
 }
 .intro small{grid-column:1/-1;color:#f8ebd7;margin-bottom:22px}
 .intro small:before{background:#edbc69}
-.intro h1{font:300 clamp(74px,8.25vw,160px)/.91 var(--display);letter-spacing:-.068em;margin:0;text-wrap:nowrap}
+.intro h1{align-self:start;font:300 clamp(74px,8.25vw,160px)/.91 var(--display);letter-spacing:-.068em;margin:0;text-wrap:nowrap}
 .intro h1 em{font:400 clamp(16px,1.35vw,24px)/1.3 var(--display);letter-spacing:.01em;color:#f8ebd7;margin-top:22px}
 .intro p{margin:0 0 2px 4vw;max-width:32ch;font-size:clamp(16px,1.32vw,23px);line-height:1.38;color:var(--paper)}
 .hero-actions,.hero .caption{position:absolute;bottom:0;width:50%;min-height:var(--bar);padding:14px var(--gutter);display:flex;align-items:center}
@@ -391,8 +390,6 @@ small,.nav nav,.footer-content nav,.fade-control,.all-photos,.review-intro a,.he
 .estimate input,.estimate textarea{border:0;background:transparent;border-radius:0;border-bottom:1px solid #ac9b8c;padding:12px 0;margin:0 0 20px}
 .estimate form .button{min-height:56px}
 footer{padding-block:52px 28px}
-.signature{display:flex;align-items:baseline;justify-content:space-between;gap:2vw;border-top:1px solid #bc996870;margin-top:48px;padding-top:35px;font-size:min(13vw,218px);font-weight:300;letter-spacing:-.065em;line-height:1}
-.signature span{font-size:.44em;letter-spacing:-.04em;color:#e7bc80}
 .detail h1{font-size:clamp(44px,6.8vw,112px);max-width:18ch}
 .detail .project-photos button{border-radius:0}
 @media(min-width:721px) and (max-width:960px){
@@ -408,7 +405,7 @@ footer{padding-block:52px 28px}
  .nav nav{gap:clamp(10px,4vw,24px)}
  .nav nav a{font-size:clamp(11px,3.2vw,14px);letter-spacing:.025em}
  .hero{--bar:72px;min-height:clamp(580px,calc(100svh - 97px),820px)}
- .intro{display:block;padding-top:100px;padding-bottom:calc(var(--bar) + 80px)}
+ .intro{grid-template-columns:1fr;grid-template-rows:auto auto 1fr;padding-top:28px;padding-bottom:calc(var(--bar) + 80px)}
  .intro small{margin-bottom:17px;font-size:11px}
  .intro h1{font-size:min(15.4vw,94px)}
  .intro h1 em{margin-top:14px;font-size:16px}
@@ -427,7 +424,6 @@ footer{padding-block:52px 28px}
  .review-intro h2,.estimate h2{margin-bottom:20px}
  .review-panel{padding-top:26px;border-top:1px solid #bc996870}
  .detail h1{overflow-wrap:anywhere}
- .signature{margin-top:32px;padding-top:22px}
 }
 
 .bento{
