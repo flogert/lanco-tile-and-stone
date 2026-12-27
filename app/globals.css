@@ -450,3 +450,108 @@ footer{background:#241c17}
  .review-panel{border-left:0;border-top:1px solid #bc996870;padding:24px 0 0}
  .review-nav{gap:9px;font-size:14px}
 }
+
+/* Full-width project photography and a shared two-column layout. */
+:root{--gutter:clamp(18px,3vw,68px);--display:"Outfit Variable",sans-serif}
+.wrap{width:min(1600px,100% - 2 * var(--gutter))}
+h1,h2,h3,.caption a,.footer-content strong,.quotes blockquote{
+ font-family:var(--display);font-weight:300;line-height:1.02;letter-spacing:-.052em
+}
+h2{font-size:clamp(44px,5.7vw,100px)}
+small,.nav nav,.footer-content nav,.fade-control,.all-photos,.review-intro a,.hero-actions>a:last-child{
+ font-size:13px;line-height:1.35;letter-spacing:.055em;text-transform:uppercase;font-weight:500
+}
+.nav{gap:clamp(20px,4vw,76px)}
+.nav .logo{height:65px;margin:8px 0}
+.phone-cta,.button,.estimate a.phone-cta{border-radius:0}
+.nav nav a{position:relative;text-decoration:none}
+.nav nav a::after{content:"";position:absolute;bottom:6px;inset-inline:0;height:1px;background:var(--copper);transform:scaleX(0);transform-origin:left;transition:transform .32s ease}
+.nav nav a:hover::after,.nav nav a:focus-visible::after{transform:scaleX(1)}
+.hero{
+ --bar:94px;position:relative;isolation:isolate;display:flex;align-items:flex-end;
+ min-height:clamp(650px,calc(100svh - 82px),1080px);background:var(--ink);color:var(--paper)
+}
+.hero .scene{position:absolute;inset:0;height:auto;min-height:0;background:var(--ink)}
+.hero .scene::before{
+ content:"";position:absolute;inset:0;z-index:1;pointer-events:none;
+ background:linear-gradient(0deg,#20160fe6 0%,#20160fad 27%,#20160f24 70%),linear-gradient(90deg,#241c173d,transparent)
+}
+.hero .tile-piece{background-color:var(--ink)}
+.intro{
+ position:relative;z-index:2;align-self:flex-end;width:100%;display:grid;grid-template-columns:1fr 1fr;
+ align-items:end;padding:100px var(--gutter) calc(var(--bar) + 44px);pointer-events:none
+}
+.intro small{grid-column:1/-1;color:#f8ebd7;margin-bottom:22px}
+.intro small:before{background:#edbc69}
+.intro h1{font:300 clamp(74px,8.25vw,160px)/.91 var(--display);letter-spacing:-.068em;margin:0;text-wrap:nowrap}
+.intro h1 em{font:400 clamp(16px,1.35vw,24px)/1.3 var(--display);letter-spacing:.01em;color:#f8ebd7;margin-top:22px}
+.intro p{margin:0 0 2px 4vw;max-width:32ch;font-size:clamp(16px,1.32vw,23px);line-height:1.38;color:var(--paper)}
+.hero-actions,.hero .caption{position:absolute;bottom:0;width:50%;min-height:var(--bar);padding:14px var(--gutter);display:flex;align-items:center}
+.hero-actions{background:var(--paper);left:0;justify-content:space-between;pointer-events:auto}
+.hero-actions>a:last-child{gap:12px;text-decoration:none}
+.hero-actions>a:last-child::after{content:"↓";font:22px sans-serif;transition:transform .3s}
+.hero-actions>a:last-child:hover::after{transform:translateY(4px)}
+.hero .caption{left:50%;background:none;z-index:1;gap:10px;border-top:1px solid #fcfaf64d}
+.hero .caption a{font-size:clamp(18px,1.65vw,30px);letter-spacing:-.02em}
+.hero .caption button{font:22px sans-serif}
+@media(prefers-reduced-motion:no-preference){
+ .intro h1,.intro p{animation:editorial-in .86s cubic-bezier(.2,.7,.25,1) backwards}
+ .intro p{animation-delay:.14s}
+ @keyframes editorial-in{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
+}
+.block,.estimate,.testimonials{padding-block:clamp(68px,8.5vw,152px)}
+.section-head,.testimonials,.estimate>.grid{display:grid;grid-template-columns:1fr 1fr;gap:0;align-items:start}
+.section-head{text-align:left;padding-bottom:36px;border-bottom:1px solid var(--edge)}
+.section-head small,.review-intro small,.estimate small{display:block;margin:6px 0 26px}
+#gallery .section-head h2{margin:0}
+#gallery .fade-control{margin-top:22px;font-size:12px}
+#gallery .all-photos{padding:19px 32px}
+#reviews{border:0}
+.review-intro,.estimate>.grid>div{padding-right:8vw}
+.review-intro h2,.estimate h2{margin:0 0 30px}
+.review-panel{padding-left:0;border:0}
+.quotes blockquote{font-size:clamp(25px,2.6vw,46px);line-height:1.2;letter-spacing:-.035em}
+.review-nav{border-top:1px solid #bc996870;padding-top:24px}
+.estimate form{background:none;padding:0;border:0;border-radius:0;box-shadow:none}
+.estimate label{font-size:15px}
+.estimate input,.estimate textarea{border:0;background:transparent;border-radius:0;border-bottom:1px solid #ac9b8c;padding:12px 0;margin:0 0 20px}
+.estimate form .button{min-height:56px}
+footer{padding-block:52px 28px}
+.signature{display:flex;align-items:baseline;justify-content:space-between;gap:2vw;border-top:1px solid #bc996870;margin-top:48px;padding-top:35px;font-size:min(13vw,218px);font-weight:300;letter-spacing:-.065em;line-height:1}
+.signature span{font-size:.44em;letter-spacing:-.04em;color:#e7bc80}
+.detail h1{font-size:clamp(44px,6.8vw,112px);max-width:18ch}
+.detail .project-photos button{border-radius:0}
+@media(min-width:721px) and (max-width:960px){
+ .hero-actions{gap:8px;padding-inline:14px}
+ .hero-actions .phone-cta{font-size:16px;padding-inline:12px}
+ .hero-actions>a:last-child{font-size:11px;gap:4px}
+ .hero .caption span{display:none}
+ .intro h1{font-size:8.5vw}
+}
+@media(max-width:720px){
+ .nav{gap:0 8px}
+ .nav .logo{height:56px;margin:0}
+ .nav nav{gap:clamp(10px,4vw,24px)}
+ .nav nav a{font-size:clamp(11px,3.2vw,14px);letter-spacing:.025em}
+ .hero{--bar:72px;min-height:clamp(580px,calc(100svh - 97px),820px)}
+ .intro{display:block;padding-top:100px;padding-bottom:calc(var(--bar) + 80px)}
+ .intro small{margin-bottom:17px;font-size:11px}
+ .intro h1{font-size:min(15.4vw,94px)}
+ .intro h1 em{margin-top:14px;font-size:16px}
+ .intro p{margin:14px 0 0;font-size:16px;max-width:36ch}
+ .hero-actions,.hero .caption{width:100%;left:0;padding:10px var(--gutter)}
+ .hero .caption{bottom:var(--bar);min-height:64px;gap:6px}
+ .hero .caption a{font-size:16px}
+ .hero-actions{gap:6px;background:#f5f0e8}
+ .hero-actions .phone-cta{font-size:clamp(14px,4vw,17px);padding-inline:10px;gap:6px}
+ .hero-actions>a:last-child{font-size:clamp(10px,2.85vw,13px);gap:4px}
+ .section-head,.testimonials,.estimate>.grid{grid-template-columns:1fr}
+ .testimonials,.estimate>.grid{gap:40px}
+ .section-head{padding-bottom:24px}
+ .section-head small,.estimate small,.review-intro small{margin:0 0 15px}
+ .review-intro,.estimate>.grid>div{padding-right:0}
+ .review-intro h2,.estimate h2{margin-bottom:20px}
+ .review-panel{padding-top:26px;border-top:1px solid #bc996870}
+ .detail h1{overflow-wrap:anywhere}
+ .signature{margin-top:32px;padding-top:22px}
+}

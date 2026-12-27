@@ -18,7 +18,7 @@ export default function Estimate(){
  },[]);
  const endpoint=contact.endpoint?.startsWith("https://")?contact.endpoint:"";
  return <section className="estimate" id="contact" aria-labelledby="estimate-heading"><div className="wrap grid">
- <div><small>Contact LANCO</small><h2 id="estimate-heading">Tell us about your project</h2>
+ <div><small>03 / Contact LANCO</small><h2 id="estimate-heading">Tell us about your project</h2>
  <p>Call to discuss a home renovation or a contractor bid. If you have measurements, a tile selection or a start date in mind, have those handy.</p>
  <Call/>
  {contact.email&&<a href={"mailto:"+contact.email}>{contact.email}</a>}</div>

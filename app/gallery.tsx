@@ -53,8 +53,8 @@ export function Hero(){
  return <section aria-label="Featured projects" className="hero">
   <div className="intro">
    <small>LANCO Tile and Stone</small>
-   <h1>Professional tile work in <em>Lancaster County</em></h1>
-   <p>Custom showers, backsplashes and floors for homeowners. Tile installation labor for contractors across Lancaster County, PA.</p>
+   <h1>Professional<br/> tile work <em>in Lancaster County, PA</em></h1>
+   <p>Custom showers, backsplashes and floors for homeowners. Installation labor for contractors.</p>
    <div className="hero-actions"><Call/><a href="#gallery">View projects</a></div>
   </div>
   <div className="scene" ref={frame}><TileScene previous={previous} key={project.slug} id={project.images[0]}/>
@@ -82,7 +82,7 @@ export function Gallery({slug}:{slug?:string}){
  return <>{slug?<div className="grid project-photos">{slides.map(({id,title},i)=>
   <button key={id} aria-label={"Enlarge "+title} aria-haspopup="dialog" onClick={()=>launch(i)}><Photo id={id} hero={i===0}/></button>
  )}</div>:<section className="wrap block" id="gallery" aria-labelledby="gallery-heading">
- <small>Selected installations</small><h2 id="gallery-heading">Our projects</h2>
+ <div className="section-head"><small>01 / Projects</small><h2 id="gallery-heading">Selected tile work</h2></div>
  <button className="fade-control" onClick={()=>pause(!paused)}>{paused?"Resume":"Pause"} photo rotation</button>
  <div className="mosaic-frame" data-paused={paused||open}>
  <svg className="gallery-gold" viewBox="0 0 340 228" aria-hidden="true" focusable="false" fill="none">

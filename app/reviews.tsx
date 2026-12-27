@@ -36,7 +36,7 @@ export default function Reviews(){
  }
  return <section id="reviews" ref={region} aria-label="Google reviews" aria-roledescription="carousel">
   <div className="wrap testimonials">
-   <div className="review-intro"><small>Customer reviews</small><h2>LANCO on Google</h2>
+   <div className="review-intro"><small>02 / Customer reviews</small><h2>LANCO on Google</h2>
     <a href={contact.reviews}>Read all Google reviews</a>
    </div>
    <div className="review-panel">

@@ -18,7 +18,7 @@ export default function Layout({children}:{children:React.ReactNode}){
  <div><strong>{brand}</strong><p>Lancaster County, Pennsylvania</p></div>
  <nav aria-label="Footer"><Link href="/#gallery">Projects</Link><a href={base+"/#reviews"}>Reviews</a><Link href="/#contact">Contact</Link></nav>
  <Call/>
- </div></footer>
+ </div><div className="wrap signature" aria-hidden="true">LANCO <span>Tile and Stone</span></div></footer>
  <script type="application/ld+json" dangerouslySetInnerHTML={{__html:JSON.stringify({"@context":"https://schema.org","@type":"HomeAndConstructionBusiness",name:brand,url:site+"/",logo:site+"/media/logo.webp",telephone:contact.phone,makesOffer:[["Tile installation labor","Contractors"],["Residential tile installation","Homeowners"]].map(([serviceType,audienceType])=>({"@type":"Offer",itemOffered:{"@type":"Service",serviceType,audience:{"@type":"Audience",audienceType},areaServed:"Lancaster County, PA"}})),email:contact.email,areaServed:"Lancaster County, Pennsylvania"})}}/>
  </body></html>
 }
