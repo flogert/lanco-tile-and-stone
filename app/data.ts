@@ -1,6 +1,7 @@
 export const brand = "LANCO Tile and Stone";
 export const base = process.env.NEXT_PUBLIC_BASE_PATH || "";
-export const site = (process.env.NEXT_PUBLIC_SITE_URL || "https://flogert.github.io" + base).replace(/\/$/,"");
+const deployment=process.env.VERCEL_PROJECT_PRODUCTION_URL||process.env.VERCEL_URL;
+export const site = (process.env.NEXT_PUBLIC_SITE_URL || (deployment?"https://"+deployment:"https://flogert.github.io"+base)).replace(/\/$/,"");
 export const contact = {
   email: process.env.NEXT_PUBLIC_ESTIMATE_EMAIL,
   phone: "+16109147971",

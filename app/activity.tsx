@@ -1,22 +1,23 @@
 "use client";
 import {useEffect} from "react";
+import {Analytics} from "@vercel/analytics/next";
 
 
 type EventName="phone_click"|"gallery_open"|"gallery_next"|"gallery_zoom"|"estimate_sent"|"estimate_copied"|"estimate_email";
-interface VercelWindow extends Window {
- va?:(type:"event",payload:{name:EventName})=>void;
+function optedOut(){
+ return navigator.doNotTrack==="1"||("globalPrivacyControl" in navigator&&navigator.globalPrivacyControl);
 }
 export function track(event:EventName){
- if(navigator.doNotTrack==="1"||("globalPrivacyControl" in navigator&&navigator.globalPrivacyControl))return;
+ if(optedOut())return;
  try{
   const key="lanco.count."+event;
   sessionStorage.setItem(key,String(Number(sessionStorage.getItem(key))+1));
  }catch{}
  // The Vercel Analytics integration supplies va when enabled by the site owner.
- try{(window as VercelWindow).va?.("event",{name:event})}catch{}
+ try{window.va?.("event",{name:event})}catch{}
 }
 
-export default function Activity(){
+export default function Activity({analytics}:{analytics:boolean}){
  useEffect(()=>{
   const header=document.querySelector("header")!;
   const links=Array.from(header.querySelectorAll<HTMLAnchorElement>("nav a"));
@@ -57,5 +58,9 @@ export default function Activity(){
    document.removeEventListener("click",clicked,true);
   };
  },[]);
- return null;
+ return analytics?<Analytics beforeSend={event=>{
+  if(optedOut())return null;
+  const url=new URL(event.url,location.origin);
+  return {...event,url:url.origin+url.pathname};
+ }}/>:null;
 }

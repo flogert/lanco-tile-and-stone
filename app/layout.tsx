@@ -13,7 +13,7 @@ export default function Layout({children}:{children:React.ReactNode}){
  <header><div className="wrap nav"><a href="#top" aria-label={brand+" — Back to top"}><Image priority width={92} height={84} className="logo" src={base+"/media/logo.webp"} alt={brand}/></a>
  <nav aria-label="Main"><Link href="/#gallery">Projects</Link><a href={base+"/#reviews"}>Reviews</a><Link href="/#contact">Contact</Link></nav>
  <Call/></div></header>
- <main id="main"><Activity/>{children}</main>
+ <main id="main"><Activity analytics={process.env.VERCEL_ENV==="production"}/>{children}</main>
  {process.env.NEXT_PUBLIC_CF_ANALYTICS_TOKEN&&<script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon={JSON.stringify({token:process.env.NEXT_PUBLIC_CF_ANALYTICS_TOKEN})}/>}
  <footer><div className="wrap footer-content">
  <div className="footer-brand">
