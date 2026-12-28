@@ -4,6 +4,8 @@ import Link from "next/link";
 import {projects,photos,detailTitles} from "./data";
 import Photo from "./photo";
 import Call from "./call";
+import Zoom from "./zoom";
+import {track} from "./activity";
 import Bento from "./mosaic";
 
 // Reveal the responsive photo in diagonal courses without loading duplicate crops.
@@ -72,12 +74,19 @@ export function Gallery({slug}:{slug?:string}){
  const [idx,set]=useState(0);
  const [open,show]=useState(false);
  const dialog=useRef<HTMLDialogElement>(null);
- const start=useRef<number[]|null>(null);
+ 
+ const toolSwipe=useRef<number[]|null>(null);
  const slides=projects.filter(p=>!slug||p.slug===slug).flatMap(p=>p.images.map((id,i)=>({id,p,title:i===0?p.title:detailTitles[id] || photos[id]})));
  const {id,p}=slides[idx];
- function step(delta:number){turn(delta);set(i=>(i+delta+slides.length)%slides.length)}
+ function step(delta:number){
+  const viewer=dialog.current;
+  if(viewer&&document.activeElement?.matches(".zoom-toggle")){
+   viewer.querySelector<HTMLButtonElement>(".tools button")?.focus({preventScroll:true});
+  }
+  track("gallery_next");turn(delta);set(i=>(i+delta+slides.length)%slides.length);
+ }
  function launch(index:number){
-   turn(0);set(index);show(true);dialog.current?.showModal();
+   track("gallery_open");turn(0);set(index);show(true);dialog.current?.showModal();
  }
  return <>{slug?<div className="grid project-photos">{slides.map(({id,title},i)=>
   <button key={id} aria-label={"Enlarge "+title} aria-haspopup="dialog" onClick={()=>launch(i)}><Photo id={id} hero={i===0}/></button>
@@ -91,16 +100,25 @@ export function Gallery({slug}:{slug?:string}){
   if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)e.currentTarget.close();
  }} ref={dialog} aria-labelledby="project-title" onClose={()=>show(false)} onKeyDown={e=>{
  if(e.key==="ArrowLeft")step(-1);if(e.key==="ArrowRight")step(1);
+ if(e.key==="+"||e.key==="="||e.key==="-"){
+  if(!e.ctrlKey&&!e.metaKey)e.currentTarget.querySelector<HTMLButtonElement>(e.key==="-"?'[aria-label="Reset zoom"]':'[aria-label="Zoom in"]')?.click();
+ }
  }}>
- <div className="viewer-stage" onTouchStart={e=>{const t=e.touches[0];start.current=e.touches.length===1?[t.clientX,t.clientY]:null}}
- onTouchCancel={()=>{start.current=null}} onTouchEnd={e=>{const a=start.current;start.current=null;if(!a||window.visualViewport && window.visualViewport.scale>1)return;
- const t=e.changedTouches[0],dx=t.clientX-a[0];if(Math.abs(dx)>Math.max(48,Math.abs(t.clientY-a[1])*2))step(dx<0?1:-1)}}><div className="tools"><button onClick={()=>dialog.current?.close()} aria-label="Close viewer"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
+ <div className="viewer-stage"><div className="tools"
+ onTouchStart={e=>{const t=e.touches[0];toolSwipe.current=e.touches.length===1?[t.clientX,t.clientY]:null}}
+ onTouchCancel={()=>{toolSwipe.current=null}}
+ onTouchEnd={e=>{
+  const a=toolSwipe.current;toolSwipe.current=null;
+  if(!a)return;
+  const t=e.changedTouches[0],dx=t.clientX-a[0];
+  if(Math.abs(dx)>Math.max(48,Math.abs(t.clientY-a[1])*2)){e.preventDefault();step(dx<0?1:-1)}
+ }}><button onClick={()=>dialog.current?.close()} aria-label="Close viewer"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
  {slides.length>1&&<><button aria-label="Previous photo" onClick={()=>step(-1)}><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6"><path d="M15 5l-7 7 7 7"/></svg></button><button aria-label="Next photo" onClick={()=>step(1)}><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6"><path d="M9 5l7 7-7 7"/></svg></button></>}</div>
- {open&&<div className="full" data-direction={direction}>
- <Photo key={id} id={id} large/></div>}</div>
+ {open&&<Zoom key={id} id={id} direction={direction} step={step}/>}</div>
  <div className="view-info"><div aria-live="polite" aria-atomic="true"><h3 id="project-title">{slides[idx].title}</h3><p>{idx+1} of {slides.length} · {photos[id]}</p></div>
  {!slug&&<Link href={"/projects/"+p.slug+"/"} onClick={()=>dialog.current?.close()}>See details</Link>}</div>
- </dialog></>
+ </dialog> {open&&slides.length>1&&<div className="preload-photo" aria-hidden="true"><Photo large decorative id={slides[(idx+1)%slides.length].id}/></div>}
+</>
 }
 
 export function Compare({before,after}:{before:string;after:string}){

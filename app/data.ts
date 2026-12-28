@@ -46,3 +46,5 @@ export const faq = [
  ["What affects the installation schedule?","Demolition, subfloor repairs, waterproofing and curing time can all affect timing. Ask when the room will be ready for use."],
  ["Can you match an existing installation?","Include a photo in natural light, the tile dimensions and any markings on a spare tile or box. Color varies between production batches."]
 ];
+
+export const businessProfile="https://www.google.com/maps?cid="+BigInt("0x8977690a60e43444").toString();

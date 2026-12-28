@@ -9,21 +9,23 @@ export default function Bento({slides,launch}:{slides:Slide[];launch:(index:numb
   if(!grid.current||!("IntersectionObserver" in window))return;
   const reduced=matchMedia("(prefers-reduced-motion: reduce)");
   if(reduced.matches)return;
-  const running=new Set<Animation>();
+  const running=new Map<Element,Animation>();
   const observer=new IntersectionObserver(entries=>{
    let order=0;
    for(const entry of entries){
-    if(!entry.isIntersecting)continue;
+
     const tile=entry.target;
-    observer.unobserve(tile);
+    const active=running.get(tile);
+    if(!entry.isIntersecting){active?.pause();continue}
+    if(active){active.play();continue}
     if(tile.matches(":focus"))continue;
     const animation=tile.animate([
      {opacity:0,translate:"0 24px"},
      {opacity:1,translate:"0 0"}
     ],{duration:720,delay:order++*80,fill:"backwards",easing:"cubic-bezier(.2,.75,.25,1)"});
     animation.id="bento-entry";
-    running.add(animation);
-    animation.onfinish=animation.oncancel=()=>running.delete(animation);
+    running.set(tile,animation);
+    animation.onfinish=animation.oncancel=()=>{observer.unobserve(tile);running.delete(tile)};
    }
   });
   grid.current.querySelectorAll("button").forEach(tile=>observer.observe(tile));

@@ -36,7 +36,18 @@ for(const width of [320,390,430,768,1440]){
  console.log(width,selector,violations);assert.deepEqual(violations,[]);
  };
  if(process.env.QA_SCREEN)await page.screenshot({path:"/tmp/view"+width+".jpg"});
- if(width===390)await scan('body');
+ if(width===390){
+  await scan('body');
+  await page.selectOption('select[name=Inquiry]','Contractor');
+  await page.fill('[name=Town]','Lancaster');
+  await page.fill('[type=date]','2027-02-01');
+  await page.reload({waitUntil:'networkidle'});
+  assert.equal(await page.inputValue('[name=Town]'),'Lancaster');
+  assert.equal(await page.inputValue('[type=date]'),'2027-02-01');
+  await button('Clear draft').tap();
+  assert.equal(await page.inputValue('[name=Town]'),'');
+  await page.evaluate(()=>scrollTo({top:0,behavior:'instant'}));
+ }
  assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));
  if(width!==320){
   await page.waitForFunction(()=>window.tileEvents>=20);
@@ -55,6 +66,10 @@ for(const width of [320,390,430,768,1440]){
   await page.locator('dialog').evaluate(el=>Promise.all(el.getAnimations({subtree:true}).map(a=>a.finished)));
   await scan('dialog');
  }
+ await button('Zoom in').tap();
+ assert.equal(await page.locator('.zoom-frame').getAttribute('data-zoom'),'true');
+ await button('Reset zoom').tap();
+ assert.equal(await page.locator('.zoom-frame').getAttribute('data-zoom'),'false');
  const cd=await page.context().newCDPSession(page);
  for(const dir of [1,-1]){
  const viewer=page.locator("dialog .full");

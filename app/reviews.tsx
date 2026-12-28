@@ -1,6 +1,6 @@
 "use client";
 import {useEffect,useRef,useState} from "react";
-import {contact} from "./data";
+import {contact,businessProfile} from "./data";
 
 // Selected excerpts from the linked LANCO Google listing, December 2026.
 const reviews=[
@@ -17,19 +17,33 @@ export default function Reviews(){
  useEffect(()=>{
   const el=region.current;
   if(!el||!("IntersectionObserver" in window))return;
-  const observer=new IntersectionObserver(([entry])=>show(entry.isIntersecting),{threshold:.25});
+  const observer=new IntersectionObserver(([entry])=>show(entry.isIntersecting&&entry.intersectionRatio>=.25),{threshold:.25});
   observer.observe(el);
   return ()=>observer.disconnect();
  },[]);
  useEffect(()=>{
   if(!visible||paused)return;
   const motion=matchMedia("(prefers-reduced-motion: reduce)");
-  const timer=setInterval(()=>{
-   if(!motion.matches&&!document.hidden&&!document.querySelector("dialog[open]")&&!region.current?.matches(":hover"))
-    set(i=>(i+1)%reviews.length);
-  },8500);
-  return ()=>clearInterval(timer);
- },[paused,visible]);
+  const bar=region.current?.querySelector<HTMLElement>(".review-clock");
+  if(!bar||motion.matches)return;
+  const clock=bar.animate([{transform:"scaleX(0)"},{transform:"scaleX(1)"}],8500);
+  function sync(){
+   if(document.hidden||document.querySelector("dialog[open]")||
+     (matchMedia("(hover:hover)").matches&&region.current?.querySelector(".quotes:hover")))clock.pause();
+   else clock.play();
+  }
+  clock.onfinish=()=>set(i=>(i+1)%reviews.length);
+  const quote=region.current!.querySelector(".quotes")!;
+  quote.addEventListener("mouseenter",sync);quote.addEventListener("mouseleave",sync);
+  document.addEventListener("visibilitychange",sync);
+  const observer=new MutationObserver(sync);
+  observer.observe(document.body,{subtree:true,attributes:true,attributeFilter:["open"]});
+  sync();
+  return ()=>{
+   clock.cancel();observer.disconnect();document.removeEventListener("visibilitychange",sync);
+   quote.removeEventListener("mouseenter",sync);quote.removeEventListener("mouseleave",sync);
+  };
+ },[paused,visible,current]);
  function move(step:number){
   pause(true);
   set(i=>(i+step+reviews.length)%reviews.length);
@@ -37,7 +51,7 @@ export default function Reviews(){
  return <section id="reviews" ref={region} aria-label="Google reviews" aria-roledescription="carousel">
   <div className="wrap testimonials">
    <div className="review-intro"><small>02 / Customer reviews</small><h2>LANCO on Google</h2>
-    <a href={contact.reviews}>Read all Google reviews</a>
+    <a href={contact.reviews}>Read all Google reviews</a><br/><a href={businessProfile}>View Google Business Profile</a>
    </div>
    <div className="review-panel">
     <div className="quotes" aria-live={paused?"polite":"off"} aria-atomic="true"
@@ -54,7 +68,8 @@ export default function Reviews(){
       <figcaption>{author} <span>· Google review</span></figcaption>
      </figure>)}
     </div>
-    <div className="review-nav">
+    <div className="review-nav" onKeyDown={e=>{if(e.key==="ArrowRight")move(1);if(e.key==="ArrowLeft")move(-1)}}>
+     <span className="review-clock" aria-hidden="true"/>
      <button aria-label="Previous review" onClick={()=>move(-1)}>←</button>
      <span>{current+1} / {reviews.length}</span>
      <button aria-label="Next review" onClick={()=>move(1)}>→</button>
