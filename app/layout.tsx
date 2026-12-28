@@ -17,10 +17,14 @@ export default function Layout({children}:{children:React.ReactNode}){
  <footer><div className="wrap footer-content">
  <div className="footer-brand">
  <Image width={72} height={72} src={base+"/media/logo.webp"} alt=""/>
- <div><strong>{brand}</strong><p>Lancaster County, Pennsylvania</p></div>
+ <div><strong>{brand.toUpperCase()}</strong><p>Lancaster County, Pennsylvania</p></div>
  </div>
  <nav aria-label="Footer"><Link href="/#gallery">Projects</Link><a href={base+"/#reviews"}>Reviews</a><Link href="/#contact">Contact</Link></nav>
  <Call/>
+ </div>
+ <div className="wrap footer-credit">
+ <span>© {new Date().getFullYear()} {brand.toUpperCase()}</span>
+ <a href="https://flogertbardhi.com/">Made by Flogert Bardhi</a>
  </div></footer>
  <script type="application/ld+json" dangerouslySetInnerHTML={{__html:JSON.stringify({"@context":"https://schema.org","@type":"HomeAndConstructionBusiness",name:brand,url:site+"/",logo:site+"/media/logo.webp",telephone:contact.phone,makesOffer:[["Tile installation labor","Contractors"],["Residential tile installation","Homeowners"]].map(([serviceType,audienceType])=>({"@type":"Offer",itemOffered:{"@type":"Service",serviceType,audience:{"@type":"Audience",audienceType},areaServed:"Lancaster County, PA"}})),email:contact.email,areaServed:"Lancaster County, Pennsylvania"})}}/>
  </body></html>

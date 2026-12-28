@@ -395,7 +395,14 @@ small,.nav nav,.footer-content nav,.fade-control,.all-photos,.review-intro a,.he
 .estimate label{font-size:15px}
 .estimate input,.estimate textarea{border:0;background:transparent;border-radius:0;border-bottom:1px solid #ac9b8c;padding:12px 0;margin:0 0 20px}
 .estimate form .button{min-height:56px}
-footer{padding-block:40px}
+footer{padding-block:40px 20px}
+.footer-credit{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:0 22px;margin-top:28px;padding-top:14px;border-top:1px solid #e7bc8040;font-size:14px;color:var(--sand)}
+.footer-credit a{display:inline-flex;align-items:center;min-height:44px;color:#e7bc80;text-decoration:underline;text-underline-offset:4px}
+.footer-credit a:hover{color:var(--paper)}
+@media(max-width:520px){
+ .footer-credit{align-items:flex-start;flex-direction:column;padding-top:22px}
+ .footer-brand strong{font-size:clamp(16px,4.7vw,20px)}
+}
 .detail h1{font-size:clamp(44px,6.8vw,112px);max-width:18ch}
 .detail .project-photos button{border-radius:0}
 @media(min-width:721px) and (max-width:960px){
