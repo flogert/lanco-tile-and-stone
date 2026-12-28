@@ -24,7 +24,7 @@ export default function Layout({children}:{children:React.ReactNode}){
  </div>
  <div className="wrap footer-credit">
  <span>© {new Date().getFullYear()} {brand.toUpperCase()}</span>
- <a href="https://flogertbardhi.com/">Made by Flogert Bardhi</a>
+ <a href="https://flogertbardhi.com/" target="_blank" rel="noopener noreferrer">Made by Flogert Bardhi</a>
  </div></footer>
  <script type="application/ld+json" dangerouslySetInnerHTML={{__html:JSON.stringify({"@context":"https://schema.org","@type":"HomeAndConstructionBusiness",name:brand,url:site+"/",logo:site+"/media/logo.webp",telephone:contact.phone,makesOffer:[["Tile installation labor","Contractors"],["Residential tile installation","Homeowners"]].map(([serviceType,audienceType])=>({"@type":"Offer",itemOffered:{"@type":"Service",serviceType,audience:{"@type":"Audience",audienceType},areaServed:"Lancaster County, PA"}})),email:contact.email,areaServed:"Lancaster County, Pennsylvania"})}}/>
  </body></html>

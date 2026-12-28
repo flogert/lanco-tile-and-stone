@@ -276,7 +276,7 @@ dialog [aria-live]{padding:10px 18px 0}
 footer{background:#241c17}
 .footer-content .phone-cta{flex-shrink:0}
 .footer-brand{display:flex;align-items:center;gap:clamp(12px,1.4vw,20px)}
-.footer-brand img{display:block;width:clamp(56px,7vw,72px);height:auto;padding:6px;background:var(--paper)}
+.footer-brand img{display:block;width:clamp(56px,7vw,72px);height:auto;filter:grayscale(1) invert(1) sepia(1) saturate(1.6) brightness(1.38);mix-blend-mode:screen}
 .footer-brand strong{display:block;color:#e7bc80;font:500 clamp(18px,2vw,25px)/1.2 var(--display);letter-spacing:-.025em}
 .footer-brand p{margin:5px 0 0;color:var(--sand);font-size:clamp(13px,1.35vw,15px);line-height:1.4}
 .footer-content nav a{color:var(--paper)}
@@ -395,12 +395,18 @@ small,.nav nav,.footer-content nav,.fade-control,.all-photos,.review-intro a,.he
 .estimate label{font-size:15px}
 .estimate input,.estimate textarea{border:0;background:transparent;border-radius:0;border-bottom:1px solid #ac9b8c;padding:12px 0;margin:0 0 20px}
 .estimate form .button{min-height:56px}
-footer{padding-block:40px 20px}
+footer{isolation:isolate;padding-block:40px 20px}
 .footer-credit{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:0 22px;margin-top:28px;padding-top:14px;border-top:1px solid #e7bc8040;font-size:14px;color:var(--sand)}
 .footer-credit a{display:inline-flex;align-items:center;min-height:44px;color:#e7bc80;text-decoration:underline;text-underline-offset:4px}
 .footer-credit a:hover{color:var(--paper)}
+@media(max-width:970px){
+ .footer-content,.footer-credit{align-items:center;text-align:center}
+ .footer-credit{flex-direction:column;padding-top:22px}
+ .footer-brand{flex-direction:column;gap:14px}
+ .footer-brand img{width:78px}
+}
 @media(max-width:520px){
- .footer-credit{align-items:flex-start;flex-direction:column;padding-top:22px}
+
  .footer-brand strong{font-size:clamp(16px,4.7vw,20px)}
 }
 .detail h1{font-size:clamp(44px,6.8vw,112px);max-width:18ch}
