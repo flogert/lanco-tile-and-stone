@@ -56,7 +56,7 @@ export function Hero(){
  return <section aria-label="Featured projects" className="hero">
   <div className="intro">
    <small>LANCO Tile and Stone</small>
-   <h1>Professional<br/> tile work <em>in Lancaster County, PA</em></h1>
+   <h1>Custom Tile<br/> Installation <em>in Lancaster County, PA</em></h1>
    <p>Custom showers, backsplashes and floors for homeowners. Installation labor for contractors.</p>
    <div className="hero-actions"><Call/><a href="#gallery">View projects</a></div>
   </div>
